@@ -6,6 +6,7 @@ import { notes } from '../content'
 import { navigate } from '../router'
 import { AskAiNote } from '../notes/AskAiNote'
 import { THEME_SWITCHER_PROMPT, ThemeSwitcherNote } from '../notes/ThemeSwitcherNote'
+import { VIEWPORT_PROMPT, ViewportNote } from '../notes/ViewportNote'
 
 const REPO = 'https://github.com/kaiser54/temitope-portfolio'
 
@@ -15,6 +16,11 @@ const BODIES: Record<string, { Body: () => ReactNode; prompt?: string; source: s
     Body: ThemeSwitcherNote,
     prompt: THEME_SWITCHER_PROMPT,
     source: `${REPO}/blob/main/apps/web/src/components/RollingText.tsx`,
+  },
+  viewport: {
+    Body: ViewportNote,
+    prompt: VIEWPORT_PROMPT,
+    source: `${REPO}/blob/main/apps/web/src/components/ViewportDemo.tsx`,
   },
   'ask-ai': { Body: AskAiNote, source: `${REPO}/tree/main/packages/ui/src/components/ask-ai` },
 }

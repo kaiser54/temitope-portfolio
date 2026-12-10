@@ -203,6 +203,13 @@ export type Note = {
 /** Writing and build logs. Notes without a date show as "Soon". */
 const allNotes: Note[] = [
   {
+    title: 'Shrink the Page, Not the Tools',
+    slug: 'viewport',
+    tags: ['build-log'],
+    // draft: add a date when it's published
+    summary: "Chrome's device mode inside Quality's toolbar, built from one frame.",
+  },
+  {
     title: 'Highlight, Then Ask AI',
     slug: 'ask-ai',
     tags: ['build-log'],
