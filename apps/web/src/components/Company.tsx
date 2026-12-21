@@ -25,9 +25,6 @@ export function Company({ id }: { id: CompanyKey }) {
       {...(c.href && { target: '_blank', rel: 'noreferrer' })}
       className="company"
     >
-      <span aria-hidden className="company-mark" data-tile={'logoOnTile' in c || undefined}>
-        {c.logo ? <img src={c.logo} alt="" /> : <span>{c.initial}</span>}
-      </span>
       {c.name}
     </HoverCardTrigger>
   )
@@ -56,8 +53,13 @@ export function CompanyCard() {
               />
             )}
             <div className="flex flex-col gap-1 p-3">
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="font-medium text-fg">{c.name}</span>
+              <div className="flex items-center justify-between gap-3">
+                <span className="flex min-w-0 items-center gap-2 font-medium text-fg">
+                  <span aria-hidden className="company-mark" data-tile={'logoOnTile' in c || undefined}>
+                    {c.logo ? <img src={c.logo} alt="" /> : <span>{c.initial}</span>}
+                  </span>
+                  {c.name}
+                </span>
                 <span className="text-faint tabular-nums">{c.years}</span>
               </div>
               <p className="text-muted">{c.role}</p>
