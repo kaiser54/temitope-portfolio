@@ -190,8 +190,8 @@ html {
   .ui-accordion-trigger { transition: none; }
 }
 
-/* Inline company chip in the intro. Nothing inside it changes size on hover or focus, so
-   opening its card never re-wraps the paragraph (the logo lives in the card instead). */
+/* Inline company chip in the intro.
+   Mark is hidden at rest and grows in on hover / focus / while its card is open. */
 .company {
   position: relative;
   color: var(--fg);
@@ -206,23 +206,27 @@ html {
   position: absolute;
   inset: -4px -6px;
 }
-.company:focus-visible {
-  outline: 2px solid var(--fg);
-  outline-offset: 2px;
-}
-
-/* Company logo beside the name in the hover card: image, image on a light tile, or a letter. */
 .company-mark {
   display: inline-grid;
-  flex: none;
   place-items: center;
   overflow: hidden;
-  width: 1.125rem;
+  width: 0;
   height: 1.125rem;
+  margin-inline-end: 0;
+  /* em here = the paragraph's font size (the letter's size lives on the inner span).
+     Put the mark's centre at the middle of the capital letters (~0.36em above the baseline). */
+  vertical-align: calc(0.36em - 0.5625rem);
   border-radius: 0.3rem;
   background: var(--fg);
   color: var(--bg);
   line-height: 1;
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    width 220ms var(--ease-out-quint),
+    margin 220ms var(--ease-out-quint),
+    opacity 180ms var(--ease-out-quint),
+    scale 220ms var(--ease-out-quint);
 }
 .company-mark > span {
   font-size: 0.6875rem;
@@ -243,6 +247,28 @@ html {
 }
 .company-mark[data-tile] > img {
   padding: 3px;
+}
+.company:focus-visible .company-mark,
+.company[data-popup-open] .company-mark {
+  width: 1.125rem;
+  margin-inline-end: 0.375rem;
+  opacity: 1;
+  scale: 1;
+}
+@media (hover: hover) {
+  .company:hover .company-mark {
+    width: 1.125rem;
+    margin-inline-end: 0.375rem;
+    opacity: 1;
+    scale: 1;
+  }
+}
+.company:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .company-mark { transition: opacity 120ms ease; scale: 1; }
 }
 
 /* Theme toggle: a word that rolls letter by letter (Light → Dark → System).
